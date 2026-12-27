@@ -91,7 +91,7 @@ export function titleOf({ runs, others, lines, way }) {
   const taken = new Set();
   const says = {};
   const add = (field, text, sure) => {
-    if (POINTER.test(text)) says[field] ??= text.slice(0, 60);
+    if (POINTER.test(text) || (field === "material" && /^NONE$/i.test(text))) says[field] ??= text.slice(0, 60);
     else if (fits(field, text)) found[field].push({ text, sure });
   };
   for (const one of block) {
