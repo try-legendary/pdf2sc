@@ -244,7 +244,7 @@ check("a picture on the page can hold the block, and the page says so", () => {
   const got = page("60", { more: (c) => { c.pictures = 0.4; } });
   assert.match(generalLine(got.work.drawing, got.result), /^The page found no general tolerance on the drawing\. None is assumed\. A picture .* not read/);
 });
-check("SEE NOTE is no material: the note has it", () => {
+check("Placeholders are not materials; a note may provide one", () => {
   for (const [words, note, text, others] of [
     ["SEE NOTE 1", "1. ALUMINUM 6061-T6", null, ["ALUMINUM 6061-T6"]],
     ["SEE NOTES", "MATERIAL: ALUMINUM 6061", "ALUMINUM 6061", []],
@@ -252,6 +252,9 @@ check("SEE NOTE is no material: the note has it", () => {
     ["AS NOTED", null, null, []],
     ["SIEHE HINWEIS 1", "1. S235JR", null, ["S235JR"]],
     ["TBD", null, null, []],
+    ["NONE", null, null, []],
+    ["none", null, null, []],
+    ["NONE STEEL", null, "NONE STEEL", []],
     ["TO BE DETERMINED", null, null, []],
   ]) {
     const { work, result } = page("60", { rows: usual({ material: words }), notes: note ? [[note, 480, 60]] : [] });
